@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 400px; margin: 20px 0; border-radius: 8px; }
+        .status-buttons { display: flex; gap: 10px; margin: 15px 0; }
+        .status-buttons button { flex: 1; padding: 10px; }
+        .info-box { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>🚚 Service Provider Tracking</h2>
+            
+            <div class="info-box">
+                <p><strong>Order ID:</strong> <span id="orderId">-</span></p>
+                <p><strong>Status:</strong> <span id="orderStatus">-</span></p>
+                <p><strong>Customer Address:</strong> <span id="customerAddress">-</span></p>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="status-buttons">
+                <button class="btn btn-primary" onclick="startTracking()">Start Tracking</button>
+                <button class="btn btn-secondary" onclick="updateStatus('in_progress')">In Progress</button>
+                <button class="btn" onclick="updateStatus('delivered')" style="background: #27ae60; color: white;">Delivered</button>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Your Location:</strong></p>
+                <p id="providerLocation">Waiting for GPS...</p>
+                <p><strong>Last Updated:</strong> <span id="lastUpdate">-</span></p>
+            </div>
+
+            <button onclick="location.href='home.html'" class="btn btn-secondary">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="track-provider.js"></script>
+</body>
+</html>

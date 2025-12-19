@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { height: 450px; margin: 20px 0; border-radius: 8px; }
+        .info-box { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0; }
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .status-pending { background: #ffc107; color: #000; }
+        .status-accepted { background: #17a2b8; color: #fff; }
+        .status-in_progress { background: #007bff; color: #fff; }
+        .status-delivered { background: #28a745; color: #fff; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>📍 Track Your Order</h2>
+            
+            <div class="info-box">
+                <p><strong>Order ID:</strong> <span id="orderId">-</span></p>
+                <p><strong>Status:</strong> <span id="orderStatus" class="status-badge">-</span></p>
+                <p><strong>Service Type:</strong> <span id="serviceType">-</span></p>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="info-box">
+                <p><strong>Provider Location:</strong></p>
+                <p id="providerLocation">Waiting for provider to start tracking...</p>
+                <p><strong>Last Updated:</strong> <span id="lastUpdate">-</span></p>
+                <p><strong>Distance:</strong> <span id="distance">-</span></p>
+                <p><strong>Estimated Time:</strong> <span id="eta" style="color: #667eea; font-weight: bold;">-</span></p>
+            </div>
+
+            <button onclick="location.href='home.html'" class="btn btn-secondary">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="track-customer.js"></script>
+</body>
+</html>

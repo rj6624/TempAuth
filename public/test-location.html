@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Location Tracking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #map { 
+            height: 500px; 
+            margin: 20px 0; 
+            border-radius: 8px;
+            border: 3px solid #667eea;
+        }
+        .info-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .info-card h3 {
+            margin: 0 0 15px 0;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .label {
+            font-weight: bold;
+            opacity: 0.9;
+        }
+        .value {
+            font-family: monospace;
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .status-box {
+            background: #27ae60;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>🗺️ Live Location Tracking Test</h2>
+            
+            <div class="status-box pulse" id="statusBox">
+                📍 Initializing GPS...
+            </div>
+
+            <div id="map"></div>
+
+            <div class="info-card">
+                <h3>📊 Location Details</h3>
+                <div class="info-row">
+                    <span class="label">Latitude:</span>
+                    <span class="value" id="latitude">Waiting...</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Longitude:</span>
+                    <span class="value" id="longitude">Waiting...</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Accuracy:</span>
+                    <span class="value" id="accuracy">Waiting...</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">Last Updated:</span>
+                    <span class="value" id="timestamp">Waiting...</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button onclick="startTracking()" class="btn btn-primary" id="startBtn">
+                    ▶️ Start Tracking
+                </button>
+                <button onclick="stopTracking()" class="btn btn-danger" id="stopBtn" style="display: none;">
+                    ⏹️ Stop Tracking
+                </button>
+                <button onclick="location.href='home.html'" class="btn btn-secondary">
+                    🏠 Home
+                </button>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <p style="margin: 0; font-size: 14px; color: #666;">
+                    <strong>💡 How it works:</strong> Click "Start Tracking" to allow GPS access. 
+                    Your location will be shown on the map with a blue marker. The map will update 
+                    automatically as you move around!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="test-location.js"></script>
+</body>
+</html>
